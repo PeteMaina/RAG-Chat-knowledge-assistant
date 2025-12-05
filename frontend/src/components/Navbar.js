@@ -3,7 +3,7 @@ import { AppBar, Toolbar, Typography, Button, Box } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 import useAuthStore from '../store/authStore';
 
-const Navbar: React.FC = () => {
+const Navbar = () => {
   const { isAuthenticated, logout } = useAuthStore();
   const navigate = useNavigate();
 

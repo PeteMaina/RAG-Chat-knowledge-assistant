@@ -3,25 +3,20 @@ import { Container, TextField, Button, Typography, Box, Alert } from '@mui/mater
 import { useNavigate } from 'react-router-dom';
 import useAuthStore from '../store/authStore';
 
-const SignupPage: React.FC = () => {
+const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
-  const { signup } = useAuthStore();
+  const { login } = useAuthStore();
   const navigate = useNavigate();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (password !== confirmPassword) {
-      setError('Passwords do not match');
-      return;
-    }
     try {
-      await signup(email, password);
+      await login(email, password);
       navigate('/dashboard');
     } catch (err) {
-      setError('Signup failed. Email may already be in use.');
+      setError('Invalid email or password');
     }
   };
 
@@ -29,7 +24,7 @@ const SignupPage: React.FC = () => {
     <Container maxWidth="sm">
       <Box sx={{ mt: 8, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <Typography component="h1" variant="h5">
-          Sign Up
+          Sign In
         </Typography>
         <Box component="form" onSubmit={handleSubmit} sx={{ mt: 1 }}>
           <TextField
@@ -52,21 +47,9 @@ const SignupPage: React.FC = () => {
             label="Password"
             type="password"
             id="password"
-            autoComplete="new-password"
+            autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-          />
-          <TextField
-            margin="normal"
-            required
-            fullWidth
-            name="confirmPassword"
-            label="Confirm Password"
-            type="password"
-            id="confirmPassword"
-            autoComplete="new-password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
           />
           {error && <Alert severity="error">{error}</Alert>}
           <Button
@@ -75,7 +58,7 @@ const SignupPage: React.FC = () => {
             variant="contained"
             sx={{ mt: 3, mb: 2 }}
           >
-            Sign Up
+            Sign In
           </Button>
         </Box>
       </Box>
@@ -83,4 +66,4 @@ const SignupPage: React.FC = () => {
   );
 };
 
-export default SignupPage;
+export default LoginPage;
