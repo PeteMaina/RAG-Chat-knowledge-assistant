@@ -36,15 +36,21 @@ class RAGPipeline:
         )
 
     def query(self, question: str) -> dict:
-        # Retrieve relevant documents
-        docs = self.vector_store.similarity_search(question, k=3)
-        context = "\n".join([doc.page_content for doc in docs])
-        
-        # Generate answer using LLM
-        prompt = self.prompt_template.format(context=context, question=question)
-        answer = self.llm(prompt)
-        
-        return {
-            "answer": answer,
-            "context": [doc.page_content for doc in docs]
-        }
+        try:
+            # Retrieve relevant documents
+            docs = self.vector_store.similarity_search(question, k=3)
+            context = "\n".join([doc.page_content for doc in docs])
+
+            # Generate answer using LLM
+            prompt = self.prompt_template.format(context=context, question=question)
+            answer = self.llm(prompt)
+
+            return {
+                "answer": str(answer[0]['generated_text']) if isinstance(answer, list) else str(answer),
+                "context": [doc.page_content for doc in docs]
+            }
+        except Exception as e:
+            return {
+                "answer": "I'm sorry, I encountered an error while processing your question. Please try again.",
+                "context": []
+            }

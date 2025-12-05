@@ -49,13 +49,14 @@ class DocumentService:
             db.add(db_chunk)
         db.commit()
 
-    def ingest_document(self, file_path: str, user_id: int, db: Session):
+    def ingest_document(self, file_path: str, document_id: int, db: Session):
         documents = self.load_document(file_path)
         chunks = self.chunk_document(documents)
         embeddings = self.generate_embeddings(chunks)
         
-        # Create document record (assuming document_id is passed or retrieved)
-        # For simplicity, assuming document_id is handled in the router
-        # Here, we just store chunks
-        # In a real implementation, get document_id from the created document
-        pass  # Placeholder, as document creation is in router
+        # Store chunks in database and vector store
+        self.store_chunks(chunks, embeddings, document_id, db)
+        
+        # Add to vector store
+        texts = [chunk.page_content for chunk in chunks]
+        self.vector_store.add_texts(texts, metadatas=[{"document_id": document_id} for _ in chunks])

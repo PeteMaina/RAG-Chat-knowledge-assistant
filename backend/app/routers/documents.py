@@ -28,15 +28,15 @@ def upload_document(
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
     
-    # Ingest document into vector store
-    document_service = DocumentService()
-    document_service.ingest_document(file_path, current_user.id, db)
-    
-    # Create document record
+    # Create document record first
     db_document = Document(owner_id=current_user.id, filename=file.filename)
     db.add(db_document)
     db.commit()
     db.refresh(db_document)
+
+    # Ingest document into vector store
+    document_service = DocumentService()
+    document_service.ingest_document(file_path, db_document.id, db)
     
     return db_document
 
