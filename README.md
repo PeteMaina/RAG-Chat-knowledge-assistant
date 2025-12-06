@@ -1,4 +1,4 @@
-# RAG Knowledge Assistant
+# RAG chat Knowledge Assistant
 
 A complete Retrieval-Augmented Generation (RAG) knowledge assistant system built with FastAPI backend, React frontend, and PostgreSQL database.
 
@@ -8,7 +8,7 @@ A complete Retrieval-Augmented Generation (RAG) knowledge assistant system built
 - **Vector Search**: Local Chroma vector store with sentence-transformers embeddings
 - **RAG Pipeline**: Query documents with natural language and get grounded answers
 - **Authentication**: JWT-based user authentication
-- **Modern UI**: Responsive React app with Material-UI
+- **Modern UI**: Responsive React app with Material-UI stylings
 - **Docker Deployment**: Easy deployment with docker-compose
 
 ## Architecture
@@ -26,7 +26,7 @@ A complete Retrieval-Augmented Generation (RAG) knowledge assistant system built
 - Responsive design
 
 ### Database
-- PostgreSQL with Alembic migrations
+- PostgreSQL with Alembic migrations / Sql
 - Models: User, Document, DocumentChunk, AuditLog
 
 ## Quick Start
@@ -64,6 +64,4 @@ npm start
 
 Use the provided docker-compose.yml for production deployment.
 
-## License
 
-MIT
