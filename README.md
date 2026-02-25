@@ -32,7 +32,7 @@ A complete Retrieval-Augmented Generation (RAG) knowledge assistant system built
 ## Quick Start
 
 1. Clone the repository
-2. Run with Docker: `docker-compose up --build`
+2. Run with Docker: `docker-compose up --build` (Ensure you have Docker installed and running for local dev)
 3. Access frontend at http://localhost:3000
 4. Access API docs at http://localhost:8000/docs
 
